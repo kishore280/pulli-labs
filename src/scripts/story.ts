@@ -42,11 +42,12 @@ const views=[...demo.querySelectorAll<HTMLElement>('.view')];
 /* Fit both phones to the screen they are on. */
 function fit(){
  const hs=byId('heroScene').clientHeight;
- heroPhone.style.setProperty('--s',Math.min(1.4,(hs*.9-30)/862,(innerWidth*.56)/404).toFixed(3));
+ const hsVal=Math.min(1.4,(hs*.9-30)/862,(innerWidth*(narrow()?.46:.56))/404).toFixed(3);
+ heroPhone.style.setProperty('--s',hsVal);byId('heroScene').style.setProperty('--s',hsVal);
  if(!narrow())clearRoom();
  // Wide: the phone is centred on the screen, so it keeps the top bar's height (and a gap) free above and below.
  const room=narrow()?storyRoom():innerHeight-2*barRoom();
- demo.style.setProperty('--s',Math.max(.3,Math.min(1.1,room/862,(innerWidth*.6)/404)).toFixed(3));
+ demo.style.setProperty('--s',Math.max(.3,Math.min(1.1,room/862,(innerWidth*(narrow()?.5:.6))/404)).toFixed(3));
  place();
 }
 /* On a narrow screen the words sit under the phone: the phone gets the room between the top bar and the words.
@@ -65,10 +66,11 @@ const barRoom=()=>(document.querySelector('nav')?.offsetHeight??64)+12;
 function clearRoom(){const scene=byId('storyScene');scene.style.top='';scene.style.bottom=''}
 let cur=-1,slots:Slot[]=[];
 function place(){
- const s=+demo.style.getPropertyValue('--s')||.7,pw=404*s,ph=862*s,xf=narrow()?.62:1;
+ // On a narrow screen the cards are smaller, so they stand beside the phone and not over it.
+ const s=+demo.style.getPropertyValue('--s')||.7,pw=404*s,ph=862*s,k=narrow()?.8:Math.max(1,s/.82);
  // A card stays inside the screen: its centre is at most half the screen minus half the card from the scene's centre.
  const r=cardsEl.getBoundingClientRect(),cx=r.left+r.width/2;
- slots.forEach(({el,card,p:[x,y,z,ry]})=>{const half=(card.offsetWidth||160)/2,dx=Math.max(12+half-cx,Math.min(innerWidth-12-half-cx,x*pw*xf));el.style.transform=`translate(-50%,-50%) translate3d(${dx}px,${y*ph*.5}px,${z}px) rotateY(${ry}deg) scale(${Math.max(1,s/.82).toFixed(3)})`});
+ slots.forEach(({el,card,p:[x,y,z,ry]})=>{const half=(card.offsetWidth||160)/2,dx=Math.max(12+half-cx,Math.min(innerWidth-12-half-cx,x*pw));el.style.transform=`translate(-50%,-50%) translate3d(${dx}px,${y*ph*.5}px,${z}px) rotateY(${ry}deg) scale(${k.toFixed(3)})`});
 }
 const pills=byId('pills'),ticks=byId('ticks'),sayT=byId('sayT'),sayD=byId('sayD');
 pills.innerHTML=STEPS.map((s,n)=>`<button type="button" aria-label="${s.t}">0${n+1}</button>`).join('');
