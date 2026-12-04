@@ -90,7 +90,7 @@ nav .l:hover{color:var(--ink)}
 
 .steps-ui{position:absolute;left:max(4vw,16px);bottom:clamp(28px,7vh,72px);z-index:3;display:flex;gap:28px;align-items:flex-end}
 .pills{display:grid;gap:10px}
-.pills button{all:unset;touch-action:manipulation;cursor:pointer;font:500 14px Manrope,sans-serif;color:var(--grey);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-width:30px;text-align:center;transition:color .25s,background-color .25s,border-color .25s}
+.pills button{all:unset;white-space:nowrap;touch-action:manipulation;cursor:pointer;font:500 14px Manrope,sans-serif;color:var(--grey);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-width:30px;text-align:center;transition:color .25s,background-color .25s,border-color .25s}
 .pills button.on{color:#f6f3ec;background:var(--ink);border-color:var(--ink)}
 .say h3{font-stretch:100%;font-weight:500;font-size:clamp(32px,3.8vw,84px);line-height:1;letter-spacing:-.025em}
 .say p{color:var(--grey);margin:12px 0 0;max-width:30em;font-size:clamp(16px,1vw,21px)}

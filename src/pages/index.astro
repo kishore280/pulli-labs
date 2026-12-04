@@ -25,9 +25,9 @@ import { SITE } from '../site';
 
   <section class="story" id="kadai" aria-label="Kadai, our billing app, at work">
     <div class="story-head"><b>Kadai</b> · our billing software for shops, at work</div>
-    <div class="scene"><div class="rig"><div class="phone" id="demo"></div><div id="cards"></div></div></div>
+    <div class="scene" id="storyScene"><div class="rig"><div class="phone" id="demo"></div><div id="cards"></div></div></div>
     <div class="ticks" id="ticks" aria-hidden="true"></div>
-    <div class="steps-ui">
+    <div class="steps-ui" id="stepsUi">
       <div class="pills" id="pills" role="group" aria-label="Kadai features"></div>
       <div class="say" aria-live="polite"><h3 id="sayT"></h3><p id="sayD"></p></div>
     </div>
@@ -57,5 +57,5 @@ import { SITE } from '../site';
 </Base>
 
 <script>
-  import '../scripts/story.js';
+  import '../scripts/story.ts';
 </script>

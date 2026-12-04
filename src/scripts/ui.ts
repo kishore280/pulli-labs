@@ -20,15 +20,16 @@ const P={
  user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
  trend:'<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
  wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>',
-};
-export const i=(n,s='')=>`<svg viewBox="0 0 24 24" style="${s}" aria-hidden="true">${P[n]}</svg>`;
-export const rs=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
+} as const;
+export type Icon=keyof typeof P;
+export const i=(n:Icon,s='')=>`<svg viewBox="0 0 24 24" style="${s}" aria-hidden="true">${P[n]}</svg>`;
+export const rs=(n:number)=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
 
 /* Android status bar: time, signal, wifi, battery. The punch hole sits in the middle of it. */
 export const status=`<div class="sb"><span>9:41</span><span>
  <svg viewBox="0 0 24 24" style="fill:#fff;stroke:none"><path d="M2 22h20V2z"/></svg>${i('wifi')}
  <svg viewBox="0 0 24 24" style="stroke:#fff"><rect x="7" y="3" width="10" height="19" rx="2"/><rect x="9" y="8" width="6" height="12" style="fill:#fff;stroke:none"/></svg></span></div>`;
-export const header=t=>`${status}<div class="bar">${i('left','width:22px;height:22px')}<span class="serif">${t}</span></div>`;
+export const header=(t:string)=>`${status}<div class="bar">${i('left','width:22px;height:22px')}<span class="serif">${t}</span></div>`;
 export const navbar=`<div class="navb"><div class="on">${i('home')}Home</div><div>${i('file')}Invoices</div><div>${i('chart')}Reports</div><div>${i('grid')}More</div></div>`;
 
 

@@ -7,14 +7,14 @@ const PAGES = ['/', '/about', '/contact', '/terms', '/privacy', '/refunds'];
 for (const path of PAGES) {
   for (const width of [360, 1440]) {
     test(`${path} at ${width} px`, async ({ page, request }) => {
-      const errors = [];
+      const errors: string[] = [];
       page.on('pageerror', (e) => errors.push(e.message));
       await page.setViewportSize({ width, height: 900 });
       const answer = await page.goto(path);
       expect(answer?.status()).toBe(200);
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth)).toBe(true);
       await expect(page.locator('link[rel=canonical]')).toHaveCount(1);
-      const links = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="/"]')].map((a) => a.getAttribute('href').split('#')[0] || '/'))]);
+      const links = await page.evaluate(() => [...new Set([...document.querySelectorAll('a[href^="/"]')].map((a) => (a.getAttribute('href') ?? '').split('#')[0] || '/'))]);
       for (const link of links) expect((await request.get(link)).status(), link).toBe(200);
       expect(errors).toEqual([]);
     });

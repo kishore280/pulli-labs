@@ -2,15 +2,15 @@
 import { test, expect } from '@playwright/test';
 
 test('each drawn screen answers a tap', async ({ page }) => {
-  const errors = [];
+  const errors: string[] = [];
   page.on('pageerror', (e) => errors.push(e.message));
   await page.setViewportSize({ width: 1440, height: 900 });
   await page.goto('/');
   await page.waitForTimeout(1200);
   // The story is pinned for four window heights from its top; step n is at (n + .5) / 5 of that.
-  const [start, length] = await page.evaluate(() => [document.querySelector('.story').getBoundingClientRect().top + scrollY, innerHeight * 4]);
-  const step = async (n) => { await page.evaluate((y) => scrollTo(0, y), start + ((n + 0.5) / 5) * length); await page.waitForTimeout(1300); };
-  const screen = (k) => page.locator(`#demo .view[data-k="${k}"]`);
+  const [start, length] = await page.evaluate(() => [(document.querySelector('.story')?.getBoundingClientRect().top ?? 0) + scrollY, innerHeight * 4]);
+  const step = async (n: number) => { await page.evaluate((y) => scrollTo(0, y), start + ((n + 0.5) / 5) * length); await page.waitForTimeout(1300); };
+  const screen = (k: string) => page.locator(`#demo .view[data-k="${k}"]`);
 
   await step(0);
   await page.click('#demo [data-act=mic]');
