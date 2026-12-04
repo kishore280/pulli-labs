@@ -164,16 +164,22 @@ footer a{display:block;text-decoration:none;padding:2px 0}
   .pills{grid-auto-flow:column}
   .steps-ui{flex-direction:column-reverse;align-items:flex-start}
   .ticks,.story-head{display:none}
-  .hero .fc{scale:.8}
+  .hero .fc{scale:var(--k)}
   .fc{max-width:160px;padding:9px 12px}.fc b{font-size:17px}
 }
 /* The hero's cards stand beside the phone, each over its edge by --in: placed from the phone's size (404 x 862 at --s, set on
    the scene by story.ts), never from the card's own size, which put them on the screen. */
 .hero .scene{--in:36px}
-@media(max-width:600px){.hero .scene{--in:10px}.hero .fc{scale:.72}}
-.hero .c1{transform:translate(calc(-100% - var(--s,1)*202px + var(--in)),calc(var(--s,1)*-300px)) translateZ(80px) rotateY(10deg)}
-.hero .c2{transform:translate(calc(var(--s,1)*202px - var(--in)),calc(var(--s,1)*-60px)) translateZ(120px) rotateY(-12deg)}
-.hero .c3{transform:translate(calc(-100% - var(--s,1)*202px + var(--in)),calc(var(--s,1)*170px)) translateZ(60px) rotateY(12deg)}
+@media(max-width:600px){.hero .scene{--in:10px}}
+.hero .fc{--x1:calc(-100% - var(--s,1)*202px + var(--in));--x2:calc(var(--s,1)*202px - var(--in))}
+/* Narrow: the phone is in the middle of the screen, so a card also stays 12 px inside the screen's edge. A card is drawn
+   at --k of its size around its centre, so its drawn edge is (1 - --k) / 2 of its width inside its box. */
+@media(max-width:960px){.hero .fc{--k:.8;--x1:max(calc(-100% - var(--s,1)*202px + var(--in)),calc(12px - 50vw - (1 - var(--k))*50%));--x2:min(calc(var(--s,1)*202px - var(--in)),calc(50vw - 100% - 12px + (1 - var(--k))*50%))}}
+@media(max-width:600px){.hero .fc{--k:.72}}
+.hero .c1{transform:translate(var(--x1),calc(var(--s,1)*-300px)) translateZ(80px) rotateY(10deg)}
+.hero .c2{transform:translate(var(--x2),calc(var(--s,1)*-60px)) translateZ(120px) rotateY(-12deg)}
+/* To collect stands on the right: on the left it met the studio's name under the phone. */
+.hero .c3{transform:translate(var(--x2),calc(var(--s,1)*120px)) translateZ(60px) rotateY(-12deg)}
 @media(max-width:400px){.pills{gap:6px}.pills button{padding:6px 9px}}
 @media(max-width:600px){nav .l{display:none}.grid2{grid-template-columns:1fr}.cell,.cell:nth-child(even){padding:28px 0;border-right:0}}
 @media(max-width:1279px){.ticks{display:none}}
