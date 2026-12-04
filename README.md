@@ -35,7 +35,7 @@ npm test          # build, then every test
 
 ## Deploy
 
-Cloudflare (Workers with static assets, `wrangler.jsonc`): build command `npm run build`, output directory `dist`. Each push to `main` deploys the site.
+Cloudflare Workers with static assets. Each push to `main` runs the deploy command `npx wrangler deploy`; Wrangler runs `npm run build` first (`build.command` in `wrangler.jsonc`) and uploads `dist`. The dashboard's build command stays empty. By hand: `npx wrangler deploy`.
 
 ## For coding agents
 
