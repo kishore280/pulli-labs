@@ -65,7 +65,8 @@ nav .mark{white-space:nowrap}
 .phone{--s:.7;width:calc(404px*var(--s));height:calc(862px*var(--s));flex:none}
 .phone>.device{transform:scale(var(--s));transform-origin:0 0}
 .device .device-screen{position:relative;overflow:hidden;background:#f4f1ea;display:block}
-.scene .phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateY(-14deg) rotateX(5deg)}
+/* Centred by its box, not by a translate: an anchored card reads the phone's box, which a transform does not move. */
+.scene .phone{position:absolute;inset:0;margin:auto;transform:rotateY(-14deg) rotateX(5deg)}
 .views{position:absolute;inset:0}
 .view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.4,0,.2,1)}
 .view.on{opacity:1;pointer-events:auto}
@@ -86,7 +87,7 @@ nav .mark{white-space:nowrap}
 /* The story: pinned; five steps change the phone, the cards and the words. */
 .story{position:relative;height:100svh;overflow:hidden}
 .story .scene{position:absolute;inset:0;height:auto}
-.story .phone{transform:translate(-50%,-50%)}
+.story .phone{transform:none}
 @media(min-width:961px){.story .scene{left:34%;right:8%}
   /* The words end before the phone: the phone's centre is at 63% of the width, half of it is at most 165px wide at 1280. */
   .say{max-width:min(34em,calc(63vw - 330px))}}
@@ -167,22 +168,23 @@ footer a{display:block;text-decoration:none;padding:2px 0}
   .pills{grid-auto-flow:column}
   .steps-ui{flex-direction:column-reverse;align-items:flex-start}
   .ticks,.story-head{display:none}
-  .hero .fc{scale:var(--k)}
   .fc{max-width:160px;padding:9px 12px}.fc b{font-size:17px}
 }
-/* The hero's cards stand beside the phone, each over its edge by --in: placed from the phone's size (404 x 862 at --s, set on
-   the scene by story.ts), never from the card's own size, which put them on the screen. */
-.hero .scene{--in:36px}
-@media(max-width:600px){.hero .scene{--in:10px}}
-.hero .fc{--x1:calc(-100% - var(--s,1)*202px + var(--in));--x2:calc(var(--s,1)*202px - var(--in))}
-/* Narrow: the phone is in the middle of the screen, so a card also stays 12 px inside the screen's edge. A card is drawn
-   at --k of its size around its centre, so its drawn edge is (1 - --k) / 2 of its width inside its box. */
-@media(max-width:960px){.hero .fc{--k:.8;--x1:max(calc(-100% - var(--s,1)*202px + var(--in)),calc(12px - 50vw - (1 - var(--k))*50%));--x2:min(calc(var(--s,1)*202px - var(--in)),calc(50vw - 100% - 12px + (1 - var(--k))*50%))}}
-@media(max-width:600px){.hero .fc{--k:.72}}
-.hero .c1{transform:translate(var(--x1),calc(var(--s,1)*-300px)) translateZ(80px) rotateY(10deg)}
-.hero .c2{transform:translate(var(--x2),calc(var(--s,1)*-60px)) translateZ(120px) rotateY(-12deg)}
-/* To collect stands on the right: on the left it met the studio's name under the phone. */
-.hero .c3{transform:translate(var(--x2),calc(var(--s,1)*120px)) translateZ(60px) rotateY(-12deg)}
+/* The hero's cards stand beside the phone with CSS anchor positioning (web.dev/learn/css/anchor-positioning): the phone is
+   the anchor, each card's edge is set from the phone's edge with anchor(), over it by --in. The browser keeps them there at
+   every size; nothing is computed by hand. A narrow screen also keeps a card 12 px inside the screen (a card has width --w
+   there, so the limit is known). A browser without anchor positioning shows the phone alone. */
+#heroPhone{anchor-name:--hero-phone}
+.hero .fc{position-anchor:--hero-phone;--in:36px}
+.hero .c1{left:auto;right:calc(anchor(left) - var(--in));top:anchor(12%);transform:translateZ(80px) rotateY(10deg)}
+.hero .c2{left:calc(anchor(right) - var(--in));top:anchor(40%);transform:translateZ(120px) rotateY(-12deg)}
+.hero .c3{left:calc(anchor(right) - var(--in));top:anchor(66%);transform:translateZ(60px) rotateY(-12deg)}
+@media(max-width:960px){
+  .hero .fc{--w:150px;--in:18px;width:var(--w)}
+  .hero .c1{right:auto;left:max(12px,calc(anchor(left) + var(--in) - var(--w)))}
+  .hero .c2,.hero .c3{left:min(calc(anchor(right) - var(--in)),calc(100% - var(--w) - 12px))}}
+@media(max-width:600px){.hero .fc{--w:136px;--in:10px;font-size:13px;padding:8px 10px}.hero .fc b{font-size:16px}}
+@supports not (anchor-name:--a){.hero .fc{display:none}}
 @media(max-width:400px){.pills{gap:6px}.pills button{padding:6px 9px}}
 @media(max-width:600px){nav .l{display:none}.grid2{grid-template-columns:1fr}.cell,.cell:nth-child(even){padding:28px 0;border-right:0}}
 @media(max-width:1279px){.ticks{display:none}}

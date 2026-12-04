@@ -2,6 +2,11 @@
 // with it are not reported. Returns the problems found, as sentences.
 import type { Page } from '@playwright/test';
 
+/** The page is ready to measure: its fonts are in and two frames are drawn (the scroll story moves on the frame after a scroll). */
+export async function settled(p: Page) {
+  await p.evaluate(() => document.fonts.ready.then(() => new Promise((done) => requestAnimationFrame(() => requestAnimationFrame(done)))));
+}
+
 /** h is the window height. */
 export async function layoutIssues(p: Page, h: number): Promise<string[]> {
 const total=await p.evaluate(()=>document.documentElement.scrollHeight);
@@ -21,7 +26,7 @@ const issues=new Set<string>();
   await p.evaluate(()=>document.body.classList.remove('rc-only-word'));
   const gap=Math.round(g.y+top-g.acts);if(top>=0&&gap<16)issues.add(`name touches the buttons: gap ${gap}px`)}}
 
-for(const y of stops){await p.evaluate(y=>window.scrollTo(0,y),y);await p.waitForTimeout(800);
+for(const y of stops){await p.evaluate(y=>window.scrollTo(0,y),y);await settled(p);
  const r=await p.evaluate(()=>{const vw=innerWidth,vh=innerHeight,o:string[]=[];
   if(document.documentElement.scrollWidth>vw)o.push('page wider: '+document.documentElement.scrollWidth);
   const vis=(e:Element)=>{for(let n:Element|null=e;n;n=n.parentElement){const s=getComputedStyle(n);if(s.visibility=='hidden'||s.display=='none'||+s.opacity<0.05)return false}return true};
