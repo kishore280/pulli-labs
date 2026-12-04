@@ -90,8 +90,6 @@ PAGES = {
 <p>We also <b>build apps for other businesses</b>: web apps, mobile apps for Android and iPhone, dashboards and the tools that run behind them.</p>
 <h2>How we work</h2>
 <p>We start with a free talk about your business. Then we write a short plan with a price and a date, show you screens you can click through, and build a working version every week or two. After it is live, we watch it and keep it up to date.</p>
-<h2>Who we are</h2>
-<p>{F['name']} is not a registered company yet. It is a studio run by its founder from {F['town']}. When it is registered, this page will give the registered name and number.</p>
 <p>To talk to us, {CALL}.</p>'''),
  'contact': ('Contact us', f'Call or WhatsApp Pulli Labs on {F["phone"]}. Soorankudy, Nagercoil.', f'''
 <h1>Contact us</h1>
@@ -108,7 +106,7 @@ PAGES = {
 <p class="meta">Last changed {F['updated']}</p>
 <p class="lede">These terms apply when you use this website, pay for Kadai, or ask us to build an app. By paying us or using our services, you agree to them.</p>
 <h2>1. Who we are</h2>
-<p>“We” and “us” mean {F['name']}, a software studio at {F['place']}. {F['name']} is not a registered company yet; it is run by its founder. Phone: {F['phone']}.</p>
+<p>“We” and “us” mean {F['name']}, a software studio at {F['place']}. Phone: {F['phone']}.</p>
 <h2>2. Kadai subscriptions</h2>
 <ul>
 <li>Kadai is sold as a subscription, paid <b>each month</b> or <b>each year</b>. The price is the one we tell you before you pay.</li>
@@ -222,7 +220,7 @@ open(os.path.join(ROOT, 'llms.txt'), 'w').write(f"""# {F['name']}
 
 > {HOME_DESC}
 
-{F['name']} is a small software studio at {F['place']}. It is not a registered company yet; it is run by its founder.
+{F['name']} is a small software studio at {F['place']}.
 Phone and WhatsApp: {F['phone']}. Hours: Monday to Saturday, 10 am to 7 pm India time. Languages: Tamil and English.
 
 ## Kadai, billing software for shops
