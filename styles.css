@@ -202,3 +202,18 @@ a,button{touch-action:manipulation;-webkit-tap-highlight-color:rgba(224,155,0,.1
 /* The skip link shows only when the keyboard reaches it. */
 .skip{position:fixed;left:16px;top:-60px;z-index:50;background:var(--ink);color:#f6f3ec;padding:10px 16px;border-radius:999px;text-decoration:none;font-weight:600}
 .skip:focus{top:12px}
+/* The company and policy pages: one readable column, the home page's type. */
+.doc{padding-top:clamp(120px,14vw,180px)}
+.doc article{max-width:68ch}
+.doc h1{font-size:clamp(44px,6vw,84px);line-height:.95;letter-spacing:-.02em;margin-bottom:18px}
+.doc h2{font-stretch:100%;font-weight:700;font-size:clamp(20px,1.6vw,24px);line-height:1.25;letter-spacing:0;max-width:none;margin:44px 0 10px}
+.doc p,.doc li{font-size:clamp(17px,1.05vw,19px);line-height:1.65;color:#3d3b36}
+.doc p{margin:0 0 14px}
+.doc ul{padding-left:1.2em;margin:0 0 14px}
+.doc li{margin-bottom:8px}
+.doc b{color:var(--ink)}
+.doc a{text-underline-offset:3px;text-decoration-thickness:1px}
+.doc .lede{font-size:clamp(19px,1.4vw,23px);color:var(--grey);line-height:1.5}
+.doc .meta{font-size:15px;color:var(--grey);margin-bottom:22px}
+.doc .ways{margin:28px 0 12px}
+footer .wrap>div a[href^="tel"]{margin-top:6px}
