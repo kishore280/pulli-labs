@@ -42,8 +42,7 @@ const views=[...demo.querySelectorAll<HTMLElement>('.view')];
 /* Fit both phones to the screen they are on. */
 function fit(){
  const hs=byId('heroScene').clientHeight;
- const hsVal=Math.min(1.4,(hs*.9-30)/862,(innerWidth*(narrow()?.46:.56))/404).toFixed(3);
- heroPhone.style.setProperty('--s',hsVal);byId('heroScene').style.setProperty('--s',hsVal);
+ heroPhone.style.setProperty('--s',Math.min(1.4,(hs*.9-30)/862,(innerWidth*(narrow()?.46:.56))/404).toFixed(3));
  if(!narrow())clearRoom();
  // Wide: the phone is centred on the screen, so it keeps the top bar's height (and a gap) free above and below.
  const room=narrow()?storyRoom():innerHeight-2*barRoom();
