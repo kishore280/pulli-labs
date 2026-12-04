@@ -28,6 +28,7 @@ a{color:inherit}
 a:focus-visible,button:focus-visible{outline:3px solid var(--turmeric);outline-offset:4px}
 .pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
 .wrap{max-width:1280px;margin:0 auto}
+@media(min-width:1800px){.wrap{max-width:1600px}}
 nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;height:72px;padding-inline:max(4vw,16px);pointer-events:none;background:linear-gradient(#f6f3ec 30%,rgba(246,243,236,0))}
 nav>*{pointer-events:auto}
 .mark{display:flex;align-items:center;gap:10px;font-stretch:75%;font-weight:800;font-size:24px;margin-right:auto;text-decoration:none}
@@ -41,8 +42,8 @@ nav .l:hover{color:var(--ink)}
 
 /* Hero: words on the left, the phone with the day's cards on the right, the studio's name across the bottom. */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:72px}
-.hero .lead h1{font-stretch:100%;font-weight:500;font-size:clamp(34px,3.6vw,54px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
-.hero .lead p{color:var(--grey);font-size:19px;max-width:28em;margin:20px 0 26px}
+.hero .lead h1{font-stretch:100%;font-weight:500;font-size:clamp(34px,3.6vw,84px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.hero .lead p{color:var(--grey);font-size:clamp(17px,1.1vw,24px);max-width:28em;margin:20px 0 26px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .ticker{display:flex;gap:8px;overflow:hidden;max-width:420px;margin-bottom:28px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ticker div{display:flex;gap:8px;flex:none;animation:tick 26s linear infinite}
@@ -50,7 +51,7 @@ nav .l:hover{color:var(--ink)}
 @keyframes tick{to{transform:translateX(calc(-100% - 8px))}}
 .word{position:absolute;left:0;bottom:-.12em;font-stretch:75%;font-weight:800;font-size:clamp(90px,19vw,300px);line-height:.8;letter-spacing:-.035em;pointer-events:none;white-space:nowrap}
 .word i{color:var(--turmeric);font-style:normal}
-.scene{position:relative;height:min(720px,86svh);perspective:1300px}
+.scene{position:relative;height:min(1000px,86svh);perspective:1300px}
 .rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
 
 /* A phone: the 404 x 862 Pixel scaled by --s; the wrapper takes the scaled room. */
@@ -79,13 +80,16 @@ nav .l:hover{color:var(--ink)}
 .story{position:relative;height:100svh;overflow:hidden}
 .story .scene{position:absolute;inset:0;height:auto}
 .story .phone{transform:none}
-@media(min-width:961px){.story .scene{left:34%;right:8%}}
+@media(min-width:961px){.story .scene{left:34%;right:8%}
+  /* The words end before the phone: the phone's centre is at 63% of the width, half of it is at most 165px wide at 1280. */
+  .say{max-width:min(34em,calc(63vw - 330px))}}
+
 .steps-ui{position:absolute;left:max(4vw,16px);bottom:clamp(28px,7vh,72px);z-index:3;display:flex;gap:28px;align-items:flex-end}
 .pills{display:grid;gap:10px}
 .pills button{all:unset;cursor:pointer;font:500 14px Manrope,sans-serif;color:var(--grey);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-width:30px;text-align:center;transition:all .25s}
 .pills button.on{color:#f6f3ec;background:var(--ink);border-color:var(--ink)}
-.say h3{font-stretch:100%;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.025em}
-.say p{color:var(--grey);margin:12px 0 0;max-width:30em}
+.say h3{font-stretch:100%;font-weight:500;font-size:clamp(32px,3.8vw,84px);line-height:1;letter-spacing:-.025em}
+.say p{color:var(--grey);margin:12px 0 0;max-width:30em;font-size:clamp(16px,1vw,21px)}
 .say .k{display:inline-block}
 .ticks{position:absolute;right:max(4vw,16px);top:50%;translate:0 -50%;display:grid;gap:12px;z-index:3}
 .ticks i{display:block;width:14px;height:2px;background:#cfc9bc;transition:all .25s}
@@ -162,4 +166,13 @@ footer a{display:block;text-decoration:none;padding:2px 0}
   .hero .fc{scale:.8}
   .fc{max-width:160px;padding:9px 12px}.fc b{font-size:17px}
 }
+/* The hero's cards, around the phone. */
+.hero .c1{transform:translate(-118%,-210%) translateZ(80px) rotateY(10deg)}
+.hero .c2{transform:translate(40%,-60%) translateZ(120px) rotateY(-12deg)}
+.hero .c3{transform:translate(-130%,120%) translateZ(60px) rotateY(12deg)}
+@media(max-width:600px){.hero .c1{transform:translate(-96%,-250%) translateZ(80px) rotateY(10deg)}.hero .c2{transform:translate(22%,-60%) translateZ(120px) rotateY(-12deg)}.hero .c3{transform:translate(-104%,120%) translateZ(60px) rotateY(12deg)}}
+@media(max-width:400px){.pills{gap:6px}.pills button{padding:6px 9px}}
 @media(max-width:600px){nav .l{display:none}.grid2{grid-template-columns:1fr}.cell,.cell:nth-child(even){padding:28px 0;border-right:0}.steps{grid-template-columns:1fr}}
+@media(max-width:1279px){.ticks{display:none}}
+/* Wide screens: the name and the buttons grow with the page. */
+@media(min-width:1800px){.mark{font-size:30px}nav{height:88px}nav .l{font-size:17px;padding:8px 16px}.btn,.ghost{height:54px;padding:0 28px;font-size:18px}}

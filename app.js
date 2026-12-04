@@ -185,15 +185,17 @@ const views=[...demo.querySelectorAll('.view')];
 /* Fit both phones to the screen they are on. */
 function fit(){
  const hs=document.getElementById('heroScene').clientHeight;
- heroPhone.style.setProperty('--s',Math.min(.74,(hs-30)/862,(innerWidth*.56)/404).toFixed(3));
+ heroPhone.style.setProperty('--s',Math.min(1.05,(hs-30)/862,(innerWidth*.56)/404).toFixed(3));
  const room=narrow()?innerHeight*.62-90:innerHeight-150;
- demo.style.setProperty('--s',Math.max(.4,Math.min(.82,room/862,(innerWidth*.6)/404)).toFixed(3));
+ demo.style.setProperty('--s',Math.max(.4,Math.min(1.1,room/862,(innerWidth*.6)/404)).toFixed(3));
  place();
 }
 let cur=-1,slots=[];
 function place(){
  const s=+demo.style.getPropertyValue('--s')||.7,pw=404*s,ph=862*s,xf=narrow()?.62:1;
- slots.forEach(el=>{const [x,y,z,ry]=el._p;el.style.transform=`translate(-50%,-50%) translate3d(${x*pw*xf}px,${y*ph*.5}px,${z}px) rotateY(${ry}deg)`});
+ // A card stays inside the screen: its centre is at most half the screen minus half the card from the scene's centre.
+ const r=cardsEl.getBoundingClientRect(),cx=r.left+r.width/2;
+ slots.forEach(el=>{const [x,y,z,ry]=el._p,half=(el.firstChild.offsetWidth||160)/2,dx=Math.max(12+half-cx,Math.min(innerWidth-12-half-cx,x*pw*xf));el.style.transform=`translate(-50%,-50%) translate3d(${dx}px,${y*ph*.5}px,${z}px) rotateY(${ry}deg) scale(${Math.max(1,s/.82).toFixed(3)})`});
 }
 const pills=document.getElementById('pills'),ticks=document.getElementById('ticks'),sayT=document.getElementById('sayT'),sayD=document.getElementById('sayD');
 pills.innerHTML=STEPS.map((s,n)=>`<button type="button" aria-label="${s.t}">0${n+1}</button>`).join('');
