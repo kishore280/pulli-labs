@@ -1,0 +1,61 @@
+---
+// The home page: the hero, Kadai's five-step story, what we build and how to reach us.
+import Base from '../layouts/Base.astro';
+import { SITE } from '../site';
+---
+<Base description={SITE.description} home>
+<main id="top" tabindex="-1">
+  <div class="hero pad">
+    <div class="lead">
+      <div class="ticker" aria-hidden="true"><div><span>Billing</span><span>Stock</span><span>GST bills</span><span>Online orders</span><span>Tamil voice</span><span>Expiry</span><span>WhatsApp bills</span></div><div><span>Billing</span><span>Stock</span><span>GST bills</span><span>Online orders</span><span>Tamil voice</span><span>Expiry</span><span>WhatsApp bills</span></div></div>
+      <h1>We make the apps that run real shops.</h1>
+      <p>A small software studio in {SITE.town}. We build web and mobile apps for businesses, and our own billing software, Kadai, runs shops in Tamil Nadu every day.</p>
+      <div class="acts"><a class="btn" href="#contact">Start a project</a><a class="ghost" href="#kadai">See Kadai at work</a></div>
+    </div>
+    <div class="scene" id="heroScene" role="img" aria-label="A phone showing Kadai's home screen, with today's sales, bills and dues floating around it">
+      <div class="rig" id="heroRig">
+        <div class="phone" id="heroPhone"></div>
+        <div class="fc bob c1"><small>Today's sales</small><b>₹10,138.65</b><em>↗ 753% vs yesterday</em></div>
+        <div class="fc bob c2" style="animation-delay:-2s"><small>Bill W-296 · sent on</small><b>WhatsApp</b></div>
+        <div class="fc bob c3" style="animation-delay:-4s"><small>To collect</small><b class="red">₹5.4k</b>7 customers</div>
+      </div>
+    </div>
+    <div class="word" aria-hidden="true" translate="no">Pulli Labs<i>.</i></div>
+  </div>
+
+  <section class="story" id="kadai" aria-label="Kadai, our billing app, at work">
+    <div class="story-head"><b>Kadai</b> · our billing software for shops, at work</div>
+    <div class="scene"><div class="rig"><div class="phone" id="demo"></div><div id="cards"></div></div></div>
+    <div class="ticks" id="ticks" aria-hidden="true"></div>
+    <div class="steps-ui">
+      <div class="pills" id="pills" role="group" aria-label="Kadai features"></div>
+      <div class="say" aria-live="polite"><h3 id="sayT"></h3><p id="sayD"></p></div>
+    </div>
+  </section>
+
+<div class="pad"><div class="wrap">
+  <section class="s" id="build">
+    <div class="intro">
+      <h2>What we can build for you</h2>
+      <p>From the first sketch to the server it runs on. The people who plan your project write the code and look after it.</p>
+    </div>
+    <div class="grid2">
+      <div class="cell"><h3>Web apps</h3><p>Dashboards, portals and online shops that stay fast as your business grows.</p></div>
+      <div class="cell"><h3>Mobile apps</h3><p>One app for Android and iPhone that keeps working when the signal drops.</p></div>
+      <div class="cell"><h3>AI on your data</h3><p>Ask Claude, ChatGPT or Gemini about your own business, and see only what you are allowed to see.</p></div>
+      <div class="cell"><h3>Hosting and care</h3><p>We run it for you, keep it backed up and keep it up to date.</p></div>
+    </div>
+  </section>
+
+  <section class="s" id="contact">
+    <h2>Tell us what slows your business down.</h2>
+    <p style="margin:20px 0 0;color:var(--grey);max-width:46ch">The first call is free. We reply within one working day, in Tamil or English.</p>
+    <div class="ways"><a href={SITE.whatsapp} target="_blank" rel="noopener">WhatsApp {SITE.phone}</a><a href={`tel:${SITE.tel}`}>Call {SITE.phone}</a></div>
+  </section>
+</div></div>
+</main>
+</Base>
+
+<script>
+  import '../scripts/story.js';
+</script>
