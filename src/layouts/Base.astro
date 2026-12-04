@@ -2,6 +2,8 @@
 // Every page: the <head> (title, description, canonical address, share card, icons), the top bar and the footer.
 import '../styles/site.css';
 import { SITE, STRUCTURED_DATA } from '../site';
+// The WhatsApp mark: Simple Icons 13.21.0 (CC0), as Astro's SVG component.
+import WhatsApp from '../icons/whatsapp.svg';
 
 interface Props {
   title?: string;
@@ -10,6 +12,7 @@ interface Props {
   home?: boolean;
 }
 const { title, description, home = false } = Astro.props;
+if (!SITE.phone.startsWith('+91 ')) throw new Error('SITE.phone must start with "+91 ": the top bar hides that part on small screens.');
 const fullTitle = title ? `${title} · ${SITE.name}` : SITE.title;
 const canonical = new URL(Astro.url.pathname, SITE.url).href;
 ---
@@ -49,7 +52,8 @@ const canonical = new URL(Astro.url.pathname, SITE.url).href;
   <a class="mark" href="/" translate="no"><i></i>{SITE.name}</a>
   <a class="l" href="/#kadai">Kadai</a>
   <a class="l" href="/#build">What we build</a>
-  <a class="btn" href="/#contact">Start a project</a>
+  <!-- The quickest way to us is on every page: WhatsApp with the number written out (it can be read and dialled). -->
+  <a class="btn wa" href={SITE.whatsapp} target="_blank" rel="noopener" aria-label={`WhatsApp us on ${SITE.phone}`}><WhatsApp width="20" height="20" /><span><span class="cc">{SITE.phone.slice(0, 4)}</span>{SITE.phone.slice(4)}</span></a>
 </nav>
 <slot />
 <footer class="pad">
