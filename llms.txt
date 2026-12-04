@@ -1,0 +1,26 @@
+# Pulli Labs
+
+> Pulli Labs is a software studio in Nagercoil, Kanyakumari district. We make Kadai, billing software for shops (GST bills, stock, expiry, Tamil voice orders, online orders), and build web and mobile apps for businesses.
+
+Pulli Labs is a small software studio at Soorankudy, Nagercoil, Kanyakumari district, Tamil Nadu, India. It is not a registered company yet; it is run by its founder.
+Phone and WhatsApp: +91 98945 00195. Hours: Monday to Saturday, 10 am to 7 pm India time. Languages: Tamil and English.
+
+## Kadai, billing software for shops
+
+- Counter billing by scan, tap or Tamil voice ("rendu kilo sakkarai" adds 2 kg of sugar), printed or sent on WhatsApp.
+- GST bills, stock, batches and expiry dates, customer dues, purchases, expenses and profit.
+- Online orders: customers order from home; the shop packs, bills and delivers from the same app.
+- Android, iPhone and web. Paid each month or each year. Cancel at any time; no refunds.
+
+## Apps for other businesses
+
+Web apps, mobile apps for Android and iPhone, AI on a business's own data, and hosting and care. The first call is free.
+
+## Pages
+
+- [Home](https://pulli-labs.kish-f51.workers.dev/): what we make, Kadai at work
+- [About us](https://pulli-labs.kish-f51.workers.dev/about.html)
+- [Contact us](https://pulli-labs.kish-f51.workers.dev/contact.html): phone, WhatsApp, address, hours
+- [Terms and conditions](https://pulli-labs.kish-f51.workers.dev/terms.html)
+- [Privacy policy](https://pulli-labs.kish-f51.workers.dev/privacy.html): the site collects nothing
+- [Cancellation and refund policy](https://pulli-labs.kish-f51.workers.dev/refunds.html)

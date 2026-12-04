@@ -15,6 +15,7 @@ FACTS = {
     'phone': '+91 98945 00195',
     'tel': '+919894500195',
     'updated': '4 December 2026',
+    'site': 'https://pulli-labs.kish-f51.workers.dev',
 }
 F = FACTS
 WA = f"https://wa.me/{F['tel'][1:]}"
@@ -29,7 +30,56 @@ FOOTER = f'''<footer class="pad">
   <p class="wrap note">© 2026 {F['name']}. The app screens on this site are drawn from the real Kadai app.</p>
 </footer>'''
 
-CALL = f'<a href="tel:{F["tel"]}">call {F["phone"]}</a> or <a href="{WA}">send a WhatsApp message</a>'
+
+import json
+HOME_TITLE = 'Pulli Labs · Billing software and apps, Nagercoil'
+HOME_DESC = ('Pulli Labs is a software studio in Nagercoil, Kanyakumari district. We make Kadai, billing software for shops '
+             '(GST bills, stock, expiry, Tamil voice orders, online orders), and build web and mobile apps for businesses.')
+LD = {
+  '@context': 'https://schema.org',
+  '@graph': [
+    {'@type': 'ProfessionalService', '@id': F['site'] + '/#studio', 'name': F['name'], 'url': F['site'] + '/',
+     'telephone': F['phone'], 'image': F['site'] + '/og.png', 'logo': F['site'] + '/apple-touch-icon.png',
+     'description': HOME_DESC,
+     'address': {'@type': 'PostalAddress', 'streetAddress': 'Soorankudy', 'addressLocality': 'Nagercoil',
+                 'addressRegion': 'Tamil Nadu', 'addressCountry': 'IN'},
+     'areaServed': [{'@type': 'City', 'name': 'Nagercoil'}, {'@type': 'AdministrativeArea', 'name': 'Kanyakumari district'},
+                    {'@type': 'State', 'name': 'Tamil Nadu'}],
+     'openingHours': 'Mo-Sa 10:00-19:00', 'knowsLanguage': ['ta', 'en']},
+    {'@type': 'SoftwareApplication', 'name': 'Kadai', 'applicationCategory': 'BusinessApplication',
+     'operatingSystem': 'Android, iOS, Web', 'publisher': {'@id': F['site'] + '/#studio'},
+     'description': 'Billing software for shops: counter billing, GST bills, stock and expiry, Tamil voice orders and online orders. Paid monthly or yearly.'},
+  ]}
+
+def head(title, desc, path, ld=False):
+    """The <head> lines every page shares: title, description, canonical address, share card, icons."""
+    url = F['site'] + '/' + path
+    t = title.replace('"', '&quot;'); d = desc.replace('"', '&quot;')
+    out = f"""<title>{t}</title>
+<meta name="description" content="{d}">
+<link rel="canonical" href="{url}">
+<meta name="theme-color" content="#f6f3ec">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<link rel="icon" href="favicon-32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{F['name']}">
+<meta property="og:locale" content="en_IN">
+<meta property="og:title" content="{t}">
+<meta property="og:description" content="{d}">
+<meta property="og:url" content="{url}">
+<meta property="og:image" content="{F['site']}/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Pulli Labs: we make the apps that run real shops. Kadai billing software on an Android phone.">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="alternate" type="text/markdown" href="llms.txt" title="Pulli Labs for AI agents">
+"""
+    if ld:
+        out += '<script type="application/ld+json">' + json.dumps(LD, ensure_ascii=False) + '</script>\n'
+    return out
+
+CALL = f'<a href="tel:{F["tel"]}">call {F["phone"]}</a> or <a href="{WA}" target="_blank" rel="noopener">send a WhatsApp message</a>'
 
 PAGES = {
  'about': ('About us', 'Pulli Labs is a small software studio in Nagercoil. We make Kadai, a billing app for shops, and build web and mobile apps for businesses.', f'''
@@ -46,7 +96,7 @@ PAGES = {
  'contact': ('Contact us', f'Call or WhatsApp Pulli Labs on {F["phone"]}. Soorankudy, Nagercoil.', f'''
 <h1>Contact us</h1>
 <p class="lede">Tell us what slows your business down. We reply within one working day, in Tamil or English.</p>
-<div class="ways"><a href="{WA}">WhatsApp {F['phone']}</a><a href="tel:{F['tel']}">Call {F['phone']}</a></div>
+<div class="ways"><a href="{WA}" target="_blank" rel="noopener">WhatsApp {F['phone']}</a><a href="tel:{F['tel']}">Call {F['phone']}</a></div>
 <h2>Address</h2>
 <p translate="no">{F['name']}<br>Soorankudy, Nagercoil<br>Kanyakumari district, Tamil Nadu<br>India</p>
 <h2>Hours</h2>
@@ -127,9 +177,7 @@ TEMPLATE = '''<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{title} · Pulli Labs</title>
-<meta name="description" content="{desc}">
-<link rel="preconnect" href="https://fonts.googleapis.com">
+{head}<link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Anek+Tamil:wdth,wght@75..100,400..800&family=Fraunces:opsz,wght@9..144,600&family=Manrope:wght@500;600;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="styles.css">
@@ -150,11 +198,51 @@ TEMPLATE = '''<!doctype html>
 
 for key, (title, desc, body) in PAGES.items():
     with open(os.path.join(ROOT, f'{key}.html'), 'w') as f:
-        f.write(TEMPLATE.format(title=title, desc=desc, body=body, footer=FOOTER))
+        f.write(TEMPLATE.format(head=head(f'{title} · Pulli Labs', desc, f'{key}.html'), body=body, footer=FOOTER))
 
 index = os.path.join(ROOT, 'index.html')
 h = open(index).read()
 h, n = re.subn(r'<footer class="pad">.*?</footer>', FOOTER, h, count=1, flags=re.S)
 assert n == 1, 'index.html: no footer'
+
+h, n = re.subn(r'<!-- head:start -->.*?<!-- head:end -->', '<!-- head:start -->\n' + head(HOME_TITLE, HOME_DESC, '', ld=True) + '<!-- head:end -->', h, count=1, flags=re.S)
+assert n == 1, 'index.html: no head markers'
+h = re.sub(r'<a href="https://wa\.me/[^"]*"(?! target)', lambda m: m.group(0) + ' target="_blank" rel="noopener"', h)
 open(index, 'w').write(h)
+
+# For search engines and AI agents.
+pages = [''] + [f'{k}.html' for k in PAGES]
+open(os.path.join(ROOT, 'robots.txt'), 'w').write(
+    '# Every crawler, search engines and AI agents alike, may read the whole site.\nUser-agent: *\nAllow: /\n\n'
+    f"Sitemap: {F['site']}/sitemap.xml\n")
+open(os.path.join(ROOT, 'sitemap.xml'), 'w').write(
+    '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    + ''.join(f"  <url><loc>{F['site']}/{x}</loc></url>\n" for x in pages) + '</urlset>\n')
+open(os.path.join(ROOT, 'llms.txt'), 'w').write(f"""# {F['name']}
+
+> {HOME_DESC}
+
+{F['name']} is a small software studio at {F['place']}. It is not a registered company yet; it is run by its founder.
+Phone and WhatsApp: {F['phone']}. Hours: Monday to Saturday, 10 am to 7 pm India time. Languages: Tamil and English.
+
+## Kadai, billing software for shops
+
+- Counter billing by scan, tap or Tamil voice ("rendu kilo sakkarai" adds 2 kg of sugar), printed or sent on WhatsApp.
+- GST bills, stock, batches and expiry dates, customer dues, purchases, expenses and profit.
+- Online orders: customers order from home; the shop packs, bills and delivers from the same app.
+- Android, iPhone and web. Paid each month or each year. Cancel at any time; no refunds.
+
+## Apps for other businesses
+
+Web apps, mobile apps for Android and iPhone, AI on a business's own data, and hosting and care. The first call is free.
+
+## Pages
+
+- [Home]({F['site']}/): what we make, Kadai at work
+- [About us]({F['site']}/about.html)
+- [Contact us]({F['site']}/contact.html): phone, WhatsApp, address, hours
+- [Terms and conditions]({F['site']}/terms.html)
+- [Privacy policy]({F['site']}/privacy.html): the site collects nothing
+- [Cancellation and refund policy]({F['site']}/refunds.html)
+""")
 print('wrote', ', '.join(f'{k}.html' for k in PAGES), 'and the footer of index.html')
