@@ -1,0 +1,165 @@
+/* Phone frame: devices.css 0.2.0 (picturepan2, MIT), Google Pixel 6 Pro rules only, inlined. */
+.device{position:relative;transform:scale(1);z-index:1}
+.device .device-frame{z-index:1}
+.device-google-pixel-6-pro{height:862px;width:404px}
+.device-google-pixel-6-pro .device-frame{background:#121212;border-radius:28px;box-shadow:inset 0 0 12px #8d8d86,inset 0 7px 0 3px #fdfdfc,inset 0 -6px 0 3px #fdfdfc;height:862px;margin:0 2px;padding:20px 12px 26px 12px;width:400px}
+.device-google-pixel-6-pro .device-screen{border-radius:27px;height:816px;width:376px}
+.device-google-pixel-6-pro .device-header{background:linear-gradient(to bottom,#8d8d86 0,#cbcbc8 30%,#cbcbc8 100%);height:10px;left:50%;margin-left:-147px;position:absolute;top:0;width:294px}
+.device-google-pixel-6-pro .device-stripe::after{background:linear-gradient(to top,#121212,#666661);border-radius:50px 50px 0 0;bottom:0;content:"";height:2px;left:50%;margin-left:-22px;position:absolute;width:44px}
+.device-google-pixel-6-pro .device-stripe::before{background:#cbcbc8;bottom:0;content:"";height:9px;left:50%;margin-left:40px;position:absolute;width:11px}
+.device-google-pixel-6-pro .device-sensors{background:#121212;border-radius:50%;height:22px;left:50%;margin-left:-11px;margin-top:-11px;position:absolute;top:39px;width:22px}
+.device-google-pixel-6-pro .device-sensors::after,.device-google-pixel-6-pro .device-sensors::before{content:"";position:absolute}
+.device-google-pixel-6-pro .device-sensors::after{background:linear-gradient(to bottom,#121212,#666661);border-radius:0 0 50px 50px;height:4px;left:50%;margin-left:-103px;top:-18px;width:206px}
+.device-google-pixel-6-pro .device-sensors::before{background:radial-gradient(farthest-corner at 20% 20%,#6074bf 0,transparent 40%),radial-gradient(farthest-corner at 80% 80%,#513785 0,#24555e 20%,transparent 50%);border-radius:50%;box-shadow:0 0 1px 1px rgba(255,255,255,.05);height:8px;left:7px;top:7px;width:8px}
+.device-google-pixel-6-pro .device-btns{background:#b2b2ae;height:102px;position:absolute;right:0;top:306px;width:3px}
+.device-google-pixel-6-pro .device-power{background:#b2b2ae;height:58px;position:absolute;right:0;top:194px;width:3px}
+/* VOICE a small Chennai studio that ships real products; quiet, exact, confident
+   IDEA a shop counter in daylight: warm paper, the phone in the middle, and the day's work floats out of it as you scroll
+   COLOUR paper #f6f3ec, ink #141412, grey #6b6860, rule #e2ddd2, turmeric #e09b00 (logo, active step, focus); the app keeps its own greens and cream
+   TYPE Anek Tamil (75% width 800 for display, 100% 400/600 text); app screens in the app's own Fraunces and Manrope */
+:root{color-scheme:light;--bg:#f6f3ec;--ink:#141412;--grey:#6b6860;--rule:#e2ddd2;--turmeric:#e09b00}
+*{box-sizing:border-box;min-width:0}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Anek Tamil",system-ui,sans-serif;overflow-x:clip;
+  background-image:radial-gradient(rgba(20,20,18,.08) 1px,transparent 1px);background-size:22px 22px}
+h1,h2,h3{font-stretch:75%;font-weight:800;margin:0;text-wrap:balance}
+a{color:inherit}
+a:focus-visible,button:focus-visible{outline:3px solid var(--turmeric);outline-offset:4px}
+.pad{padding-left:max(4vw,16px,env(safe-area-inset-left,0px));padding-right:max(4vw,16px,env(safe-area-inset-right,0px))}
+.wrap{max-width:1280px;margin:0 auto}
+nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:24px;height:72px;padding-inline:max(4vw,16px);pointer-events:none;background:linear-gradient(#f6f3ec 30%,rgba(246,243,236,0))}
+nav>*{pointer-events:auto}
+.mark{display:flex;align-items:center;gap:10px;font-stretch:75%;font-weight:800;font-size:24px;margin-right:auto;text-decoration:none}
+.mark i{width:12px;height:12px;border-radius:50%;background:var(--turmeric)}
+nav .l{text-decoration:none;font-size:15px;font-weight:600;color:var(--grey);padding:6px 12px;border-radius:999px;border:1px solid var(--rule);background:rgba(246,243,236,.7);backdrop-filter:blur(8px)}
+nav .l:hover{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:10px;height:46px;padding:0 22px;border-radius:999px;background:var(--ink);color:#f6f3ec;font-weight:600;font-size:16px;text-decoration:none;white-space:nowrap}
+.btn:hover{background:#333}
+.ghost{display:inline-flex;align-items:center;height:46px;padding:0 22px;border-radius:999px;border:1px solid #cfc9bc;font-weight:600;text-decoration:none;white-space:nowrap}
+.ghost:hover{border-color:var(--ink)}
+
+/* Hero: words on the left, the phone with the day's cards on the right, the studio's name across the bottom. */
+.hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:72px}
+.hero .lead h1{font-stretch:100%;font-weight:500;font-size:clamp(34px,3.6vw,54px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.hero .lead p{color:var(--grey);font-size:19px;max-width:28em;margin:20px 0 26px}
+.acts{display:flex;flex-wrap:wrap;gap:12px}
+.ticker{display:flex;gap:8px;overflow:hidden;max-width:420px;margin-bottom:28px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.ticker div{display:flex;gap:8px;flex:none;animation:tick 26s linear infinite}
+.ticker span{flex:none;font-size:14px;color:var(--grey);border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
+@keyframes tick{to{transform:translateX(calc(-100% - 8px))}}
+.word{position:absolute;left:0;bottom:-.12em;font-stretch:75%;font-weight:800;font-size:clamp(90px,19vw,300px);line-height:.8;letter-spacing:-.035em;pointer-events:none;white-space:nowrap}
+.word i{color:var(--turmeric);font-style:normal}
+.scene{position:relative;height:min(720px,86svh);perspective:1300px}
+.rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
+
+/* A phone: the 404 x 862 Pixel scaled by --s; the wrapper takes the scaled room. */
+.phone{--s:.7;width:calc(404px*var(--s));height:calc(862px*var(--s));flex:none}
+.phone>.device{transform:scale(var(--s));transform-origin:0 0}
+.device .device-screen{position:relative;overflow:hidden;background:#f4f1ea;display:block}
+.scene .phone{position:absolute;left:50%;top:50%;translate:-50% -50%;transform:rotateY(-14deg) rotateX(5deg)}
+.views{position:absolute;inset:0}
+.view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.4,0,.2,1)}
+.view.on{opacity:1;pointer-events:auto}
+
+/* The floating cards: the day's facts, glass over the night. */
+.fc{position:absolute;left:50%;top:50%;width:max-content;max-width:220px;padding:12px 16px;border-radius:18px;color:var(--ink);
+  background:rgba(255,255,255,.82);border:1px solid rgba(20,20,18,.08);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);
+  box-shadow:0 24px 44px -20px rgba(60,45,10,.35),0 2px 6px rgba(60,45,10,.06);font:600 13px/1.3 Manrope,sans-serif;will-change:transform,opacity}
+.fc small{display:block;color:var(--grey);font-weight:600;font-size:11px;letter-spacing:.04em;margin-bottom:3px}
+.fc b{display:block;font:600 22px/1.1 Fraunces,Georgia,serif;letter-spacing:-.01em}
+.fc em{font-style:normal;color:#1f7a52}
+.fc .red{color:#b5462e}
+.fc .gold{color:#9a6b0a}
+.slot{position:absolute;left:50%;top:50%;transform-style:preserve-3d}
+.bob{animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{translate:0 -8px}}
+
+/* The story: pinned; five steps change the phone, the cards and the words. */
+.story{position:relative;height:100svh;overflow:hidden}
+.story .scene{position:absolute;inset:0;height:auto}
+.story .phone{transform:none}
+@media(min-width:961px){.story .scene{left:34%;right:8%}}
+.steps-ui{position:absolute;left:max(4vw,16px);bottom:clamp(28px,7vh,72px);z-index:3;display:flex;gap:28px;align-items:flex-end}
+.pills{display:grid;gap:10px}
+.pills button{all:unset;cursor:pointer;font:500 14px Manrope,sans-serif;color:var(--grey);border:1px solid var(--rule);border-radius:999px;padding:6px 12px;min-width:30px;text-align:center;transition:all .25s}
+.pills button.on{color:#f6f3ec;background:var(--ink);border-color:var(--ink)}
+.say h3{font-stretch:100%;font-weight:500;font-size:clamp(34px,4.4vw,64px);line-height:1;letter-spacing:-.025em}
+.say p{color:var(--grey);margin:12px 0 0;max-width:30em}
+.say .k{display:inline-block}
+.ticks{position:absolute;right:max(4vw,16px);top:50%;translate:0 -50%;display:grid;gap:12px;z-index:3}
+.ticks i{display:block;width:14px;height:2px;background:#cfc9bc;transition:all .25s}
+.ticks i.on{width:22px;background:var(--turmeric)}
+.story-head{position:absolute;left:max(4vw,16px);top:96px;z-index:3;color:var(--grey);font-size:15px}
+.story-head b{color:var(--ink);font-weight:600}
+
+section.s{padding-top:clamp(96px,12vw,170px)}
+h2{font-size:clamp(46px,6.4vw,96px);line-height:.9;letter-spacing:-.02em;max-width:15ch}
+.intro{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,360px);gap:40px;align-items:end;margin-bottom:44px}
+.intro p{margin:0;color:var(--grey)}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid var(--ink)}
+.cell{padding:32px 32px 36px 0;border-bottom:1px solid var(--rule)}
+.cell:nth-child(odd){border-right:1px solid var(--rule)}
+.cell:nth-child(even){padding-left:32px}
+.cell h3{font-size:clamp(32px,3vw,44px);line-height:1;margin-bottom:12px}
+.cell p{margin:0;max-width:44ch;color:#3d3b36}
+.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #4a4945}
+.steps li{padding:20px 20px 0 0}
+.steps em{font-style:normal;font-size:15px;color:var(--grey)}
+.steps h3{font-size:32px;line-height:1;margin:6px 0 8px}
+.steps p{margin:0;font-size:16px;color:var(--grey)}
+.ways{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:36px;font-stretch:75%;font-weight:800;font-size:clamp(28px,3.4vw,48px);line-height:1.1}
+.ways a{text-decoration:none;border-bottom:3px solid var(--turmeric)}
+footer{margin-top:clamp(96px,12vw,170px);border-top:1px solid var(--rule);padding-block:36px;font-size:15px;color:var(--grey)}
+footer .wrap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:24px}
+footer b{display:block;color:var(--ink);margin-bottom:6px}
+footer a{display:block;text-decoration:none;padding:2px 0}
+.note{margin-top:28px;font-size:14px}
+
+/* ---------- The app, drawn in code (Kadai's own look) ---------- */
+.app{--forest:#0b3d2e;--cream:#f4f1ea;--paper:#fdfcf7;--line:#e7e0cf;--ink2:#1c1c1a;--soft:#6a6760;--gold:#9a6b0a;--mint:#9cc8b0;--leaf:#1f7a52;--rust:#b5462e;
+  position:absolute;inset:0;font:500 15px/1.3 Manrope,system-ui,sans-serif;color:var(--ink2);background:var(--cream);display:flex;flex-direction:column}
+.app svg{width:1em;height:1em;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.app .serif{font-family:Fraunces,Georgia,serif;font-weight:600}
+.sb{height:40px;flex:none;display:flex;align-items:center;justify-content:space-between;padding:0 22px 0 26px;font:600 14px Manrope,sans-serif;color:#fff;background:var(--forest)}
+.sb span{display:flex;gap:5px;align-items:center}
+.sb svg{width:15px;height:15px}
+.bar{background:var(--forest);color:#fff;display:flex;align-items:center;gap:14px;padding:6px 18px 18px;flex:none}
+.bar .serif{font-size:24px}
+.body{flex:1;overflow:hidden;padding:14px 16px}
+.card{background:var(--paper);border-radius:18px;box-shadow:0 2px 10px rgba(60,50,20,.07)}
+.cap{font-size:11px;letter-spacing:.08em;font-weight:700;color:var(--soft)}
+.rs{font-variant-numeric:tabular-nums}
+.chip{display:inline-flex;align-items:center;gap:6px;height:34px;padding:0 14px;border-radius:999px;border:1px solid var(--line);background:var(--paper);font-weight:600;font-size:14px;white-space:nowrap}
+.chip.on{background:var(--forest);border-color:var(--forest);color:#fff}
+.pill{font-size:12px;font-weight:700;padding:3px 9px;border-radius:999px}
+.navb{flex:none;display:grid;grid-template-columns:repeat(4,1fr);background:var(--paper);border-top:1px solid var(--line);padding:8px 0 14px;font-size:12px;color:var(--soft);text-align:center}
+.navb div{display:grid;justify-items:center;gap:3px}
+.navb svg{width:20px;height:20px}
+.navb .on{color:var(--forest);font-weight:700}
+.navb .on svg{background:#d6e6dc;border-radius:999px;padding:3px 14px;box-sizing:content-box}
+.app button{font:inherit;color:inherit;border:0;background:none;padding:0;cursor:pointer}
+
+.app .live{animation:pulse 1s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 8px rgba(11,61,46,.18)}}
+.app .caret{display:inline-block;width:2px;height:1em;background:var(--forest);margin-left:2px;vertical-align:-2px;animation:blink 1s steps(2) infinite}
+@keyframes blink{50%{opacity:0}}
+.app .fresh{animation:fresh .5s cubic-bezier(.2,.7,.2,1)}
+@keyframes fresh{from{opacity:0;transform:translateY(-8px)}}
+.app button.chip{cursor:pointer}
+@media(prefers-reduced-motion:reduce){.app .live,.app .caret,.app .fresh{animation:none}}
+@media(prefers-reduced-motion:reduce){.ticker div,.bob{animation:none}.rig,.view,.pills button,.ticks i{transition:none}}
+@media(max-width:960px){
+  .hero{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:96px;padding-bottom:18vw}
+  .scene{height:520px}
+  .intro{grid-template-columns:1fr}
+  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .story .scene{bottom:34%}
+  .steps-ui{right:max(4vw,16px);gap:16px}
+  .pills{grid-auto-flow:column}
+  .steps-ui{flex-direction:column-reverse;align-items:flex-start}
+  .ticks,.story-head{display:none}
+  .hero .fc{scale:.8}
+  .fc{max-width:160px;padding:9px 12px}.fc b{font-size:17px}
+}
+@media(max-width:600px){nav .l{display:none}.grid2{grid-template-columns:1fr}.cell,.cell:nth-child(even){padding:28px 0;border-right:0}.steps{grid-template-columns:1fr}}
