@@ -109,11 +109,6 @@ h2{font-size:clamp(46px,6.4vw,96px);line-height:.9;letter-spacing:-.02em;max-wid
 .cell:nth-child(even){padding-left:32px}
 .cell h3{font-size:clamp(32px,3vw,44px);line-height:1;margin-bottom:12px}
 .cell p{margin:0;max-width:44ch;color:#3d3b36}
-.steps{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid #4a4945}
-.steps li{padding:20px 20px 0 0}
-.steps em{font-style:normal;font-size:15px;color:var(--grey)}
-.steps h3{font-size:32px;line-height:1;margin:6px 0 8px}
-.steps p{margin:0;font-size:16px;color:var(--grey)}
 .ways{display:flex;flex-wrap:wrap;gap:16px 48px;margin-top:36px;font-stretch:75%;font-weight:800;font-size:clamp(28px,3.4vw,48px);line-height:1.1}
 .ways a{text-decoration:none;border-bottom:3px solid var(--turmeric)}
 footer{margin-top:clamp(96px,12vw,170px);border-top:1px solid var(--rule);padding-block:36px;font-size:15px;color:var(--grey)}
@@ -161,7 +156,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}
   .hero{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:96px}
   .scene{height:520px}
   .intro{grid-template-columns:1fr}
-  .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
+  footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
   .story .scene{bottom:34%}
   .steps-ui{right:max(4vw,16px);gap:16px}
   .pills{grid-auto-flow:column}
@@ -176,7 +171,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}
 .hero .c3{transform:translate(-130%,120%) translateZ(60px) rotateY(12deg)}
 @media(max-width:600px){.hero .c1{transform:translate(-96%,-250%) translateZ(80px) rotateY(10deg)}.hero .c2{transform:translate(22%,-60%) translateZ(120px) rotateY(-12deg)}.hero .c3{transform:translate(-104%,120%) translateZ(60px) rotateY(12deg)}}
 @media(max-width:400px){.pills{gap:6px}.pills button{padding:6px 9px}}
-@media(max-width:600px){nav .l{display:none}.grid2{grid-template-columns:1fr}.cell,.cell:nth-child(even){padding:28px 0;border-right:0}.steps{grid-template-columns:1fr}}
+@media(max-width:600px){nav .l{display:none}.grid2{grid-template-columns:1fr}.cell,.cell:nth-child(even){padding:28px 0;border-right:0}}
 @media(max-width:1279px){.ticks{display:none}}
 /* Wide screens: the name and the buttons grow with the page. */
 @media(min-width:1800px){.mark{font-size:30px}nav{height:88px}nav .l{font-size:17px;padding:8px 16px}.btn,.ghost{height:54px;padding:0 28px;font-size:18px}}

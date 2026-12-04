@@ -37,3 +37,7 @@ It opens the page in Chromium (Playwright) at 10 widths from 320 to 2560 px, scr
 ```bash
 python3 tools/pages.py
 ```
+
+## Search engines, share cards and AI agents
+
+`tools/pages.py` also writes the shared `<head>` of every page (title, description, canonical address, share card, icons; on the home page the schema.org data with the address and the area served), `robots.txt`, `sitemap.xml` and `llms.txt`. `node tools/images.cjs` makes `favicon-32.png`, `apple-touch-icon.png` and the share card `og.png` (the first screen at 1200 × 630) from the site itself. When the site moves to its own domain, change `site` in `tools/pages.py` and run both.
