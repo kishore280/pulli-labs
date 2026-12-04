@@ -29,3 +29,11 @@ node tools/responsive-check.cjs "$PWD/index.html" /tmp/shots
 ```
 
 It opens the page in Chromium (Playwright) at 10 widths from 320 to 2560 px, scrolls through every step, and lists: a page wider than the screen, text off the screen, text under 12 px, text that overlaps, text over the phone, and taps smaller than 24 px (WCAG 2.2, 2.5.8). It saves a screenshot at each stop: look at them too, a check cannot see everything. The fixed top bar over the page shows as "overlap": that is expected.
+
+## Company and policy pages
+
+`about.html`, `contact.html`, `terms.html`, `privacy.html` and `refunds.html`, and the footer of every page, are written by one script. Change the facts or the words in `tools/pages.py`, then run:
+
+```bash
+python3 tools/pages.py
+```
