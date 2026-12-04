@@ -185,7 +185,7 @@ const views=[...demo.querySelectorAll('.view')];
 /* Fit both phones to the screen they are on. */
 function fit(){
  const hs=document.getElementById('heroScene').clientHeight;
- heroPhone.style.setProperty('--s',Math.min(1.05,(hs-30)/862,(innerWidth*.56)/404).toFixed(3));
+ heroPhone.style.setProperty('--s',Math.min(1.4,(hs*.9-30)/862,(innerWidth*.56)/404).toFixed(3));
  const room=narrow()?innerHeight*.62-90:innerHeight-150;
  demo.style.setProperty('--s',Math.max(.4,Math.min(1.1,room/862,(innerWidth*.6)/404)).toFixed(3));
  place();

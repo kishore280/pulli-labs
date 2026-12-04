@@ -42,14 +42,16 @@ nav .l:hover{color:var(--ink)}
 
 /* Hero: words on the left, the phone with the day's cards on the right, the studio's name across the bottom. */
 .hero{position:relative;min-height:100svh;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;padding-top:72px}
-.hero .lead h1{font-stretch:100%;font-weight:500;font-size:clamp(34px,3.6vw,84px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
-.hero .lead p{color:var(--grey);font-size:clamp(17px,1.1vw,24px);max-width:28em;margin:20px 0 26px}
+.hero .lead h1{font-stretch:100%;font-weight:500;font-size:clamp(34px,3.6vw,116px);line-height:1.05;letter-spacing:-.02em;max-width:14ch}
+.hero .lead p{color:var(--grey);font-size:clamp(17px,1.1vw,28px);max-width:28em;margin:20px 0 26px}
 .acts{display:flex;flex-wrap:wrap;gap:12px}
 .ticker{display:flex;gap:8px;overflow:hidden;max-width:420px;margin-bottom:28px;mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
 .ticker div{display:flex;gap:8px;flex:none;animation:tick 26s linear infinite}
 .ticker span{flex:none;font-size:14px;color:var(--grey);border:1px solid var(--rule);border-radius:999px;padding:4px 12px}
 @keyframes tick{to{transform:translateX(calc(-100% - 8px))}}
-.word{position:absolute;left:0;bottom:-.12em;font-stretch:75%;font-weight:800;font-size:clamp(90px,19vw,300px);line-height:.8;letter-spacing:-.035em;pointer-events:none;white-space:nowrap}
+/* The studio's name sits whole inside the first screen, with a small space under it, so it does not run into the next one. */
+.hero{--word:clamp(72px,17vw,300px);padding-bottom:calc(var(--word)*.8 + clamp(28px,5vh,64px))}
+.word{position:absolute;left:max(4vw,16px);bottom:clamp(18px,3.5vh,48px);font-stretch:75%;font-weight:800;font-size:var(--word);line-height:.8;letter-spacing:-.035em;pointer-events:none;white-space:nowrap}
 .word i{color:var(--turmeric);font-style:normal}
 .scene{position:relative;height:min(1000px,86svh);perspective:1300px}
 .rig{position:absolute;inset:0;transform-style:preserve-3d;transition:transform .25s cubic-bezier(.2,.7,.2,1)}
@@ -154,7 +156,7 @@ footer a{display:block;text-decoration:none;padding:2px 0}
 @media(prefers-reduced-motion:reduce){.app .live,.app .caret,.app .fresh{animation:none}}
 @media(prefers-reduced-motion:reduce){.ticker div,.bob{animation:none}.rig,.view,.pills button,.ticks i{transition:none}}
 @media(max-width:960px){
-  .hero{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:96px;padding-bottom:18vw}
+  .hero{grid-template-columns:1fr;align-content:start;gap:8px;padding-top:96px}
   .scene{height:520px}
   .intro{grid-template-columns:1fr}
   .steps{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:28px}footer .wrap{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -176,3 +178,11 @@ footer a{display:block;text-decoration:none;padding:2px 0}
 @media(max-width:1279px){.ticks{display:none}}
 /* Wide screens: the name and the buttons grow with the page. */
 @media(min-width:1800px){.mark{font-size:30px}nav{height:88px}nav .l{font-size:17px;padding:8px 16px}.btn,.ghost{height:54px;padding:0 28px;font-size:18px}}
+/* Desktop: the first screen is exactly one window high; the name sits at its foot, behind the phone. */
+@media(min-width:961px){
+  .hero{--word:clamp(110px,12vw,300px);height:100svh;min-height:640px;padding-bottom:0}
+  .hero .scene{height:calc(100svh - 96px);z-index:1}
+  .word{z-index:0}
+}
+/* Very wide screens: the hero's words and its cards grow too. */
+@media(min-width:2200px){.hero .lead p{max-width:34em}.ticker span{font-size:17px}.hero .fc{scale:1.3}}
