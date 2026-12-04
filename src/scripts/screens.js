@@ -1,35 +1,5 @@
-{
-/* Icons: Feather (MIT), the set the app itself uses. */
-const P={
- search:'<circle cx="11" cy="11" r="8"/><path d="M21 21l-4.35-4.35"/>',
- left:'<path d="M15 18l-6-6 6-6"/>',right:'<path d="M9 18l6-6-6-6"/>',
- camera:'<path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/><circle cx="12" cy="13" r="4"/>',
- mic:'<path d="M12 1a3 3 0 0 0-3 3v8a3 3 0 0 0 6 0V4a3 3 0 0 0-3-3z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2M12 19v4"/>',
- x:'<path d="M18 6L6 18M6 6l12 12"/>',plus:'<path d="M12 5v14M5 12h14"/>',minus:'<path d="M5 12h14"/>',
- arrow:'<path d="M5 12h14M12 5l7 7-7 7"/>',
- home:'<path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><path d="M9 22V12h6v10"/>',
- file:'<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M16 13H8M16 17H8"/>',
- chart:'<path d="M18 20V10M12 20V4M6 20v-6"/>',
- grid:'<rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/>',
- globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>',
- clock:'<circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/>',xc:'<circle cx="12" cy="12" r="10"/><path d="M15 9l-6 6M9 9l6 6"/>',
- truck:'<rect x="1" y="3" width="15" height="13"/><path d="M16 8h4l3 3v5h-7z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/>',
- down:'<path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M7 10l5 5 5-5M12 15V3"/>',
- minc:'<circle cx="12" cy="12" r="10"/><path d="M8 12h8"/>',
- box:'<path d="M21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/>',
- user:'<path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/>',
- trend:'<path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/>',
- wifi:'<path d="M5 12.55a11 11 0 0 1 14.08 0M8.53 16.11a6 6 0 0 1 6.95 0M12 20h.01"/>',
-};
-const i=(n,s='')=>`<svg viewBox="0 0 24 24" style="${s}" aria-hidden="true">${P[n]}</svg>`;
-const rs=n=>'₹'+n.toLocaleString('en-IN',{minimumFractionDigits:2,maximumFractionDigits:2});
-
-/* Android status bar: time, signal, wifi, battery. The punch hole sits in the middle of it. */
-const status=`<div class="sb"><span>9:41</span><span>
- <svg viewBox="0 0 24 24" style="fill:#fff;stroke:none"><path d="M2 22h20V2z"/></svg>${i('wifi')}
- <svg viewBox="0 0 24 24" style="stroke:#fff"><rect x="7" y="3" width="10" height="19" rx="2"/><rect x="9" y="8" width="6" height="12" style="fill:#fff;stroke:none"/></svg></span></div>`;
-const header=t=>`${status}<div class="bar">${i('left','width:22px;height:22px')}<span class="serif">${t}</span></div>`;
-const navbar=`<div class="navb"><div class="on">${i('home')}Home</div><div>${i('file')}Invoices</div><div>${i('chart')}Reports</div><div>${i('grid')}More</div></div>`;
+// The five drawn Kadai screens, their state and what a tap does on them.
+import { i, rs, status, header, navbar } from './ui.js';
 
 /* Each screen keeps a little state, and a tap changes it: the screen is drawn again from it. */
 const S={
@@ -126,7 +96,7 @@ const SCREENS={
 };
 
 /* A phone: the devices.css Pixel 6 Pro markup, with one or more screens inside. */
-const phone=(el,keys)=>{el.innerHTML=`<div class="device device-google-pixel-6-pro"><div class="device-frame"><div class="device-screen"><div class="views">${keys.map(k=>`<div class="view" data-k="${k}"><div class="app">${SCREENS[k]()}</div></div>`).join('')}</div></div></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div>`;el.querySelector('.view').classList.add('on')};
+export const phone=(el,keys)=>{el.innerHTML=`<div class="device device-google-pixel-6-pro"><div class="device-frame"><div class="device-screen"><div class="views">${keys.map(k=>`<div class="view" data-k="${k}"><div class="app">${SCREENS[k]()}</div></div>`).join('')}</div></div></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div>`;el.querySelector('.view').classList.add('on')};
 const redraw=(root,k)=>{const v=root.querySelector(`.view[data-k="${k}"] .app`);if(v)v.innerHTML=SCREENS[k]()};
 
 /* The voice order: the words appear as they are heard, then the line is added, as Kadai's Voice order does. */
@@ -140,7 +110,7 @@ function voice(root){
    redraw(root,'cart');S.cart.forEach(x=>delete x.fresh)},calm?300:650)};
  step();
 }
-function act(root,b){
+export function act(root,b){
  const a=b.dataset.act,k=+b.dataset.k;
  if(a==='mic')return voice(root);
  if(a==='qty'){const l=S.cart[k];l.q=Math.max(1,Math.min(20,l.q+ +b.dataset.d));return redraw(root,'cart')}
@@ -153,92 +123,4 @@ function act(root,b){
  if(a==='reset'){S.orders.forEach(o=>o.st='New');return redraw(root,'online')}
 }
 
-const STEPS=[
- {k:'cart',t:'Bill in seconds.',d:'Scan, tap or say the order in Tamil. Print it or send it on WhatsApp.',c:[
-  [-.98,-.62,90,14,'<small>Tap the mic and say</small><b>“rendu kilo sakkarai”</b>'],
-  [.98,-.15,130,-14,'<small>Kadai adds</small><b>Sugar 2 kg</b><em>₹96.00</em>'],
-  [.92,.62,60,-10,'<small>Bill sent on</small><b>WhatsApp</b>']]},
- {k:'home',t:'See today at a glance.',d:"Today's sales, the bills, and who still has to pay you.",c:[
-  [-1,-.5,110,14,"<small>Today's sales</small><b>₹10,138.65</b><em>↗ 753% vs yesterday</em>"],
-  [1,.05,80,-12,'<small>Bills today</small><b>20</b>avg ₹506.93'],
-  [.92,.66,60,-10,'<small>To collect</small><b class="red">₹5.4k</b>7 customers']]},
- {k:'stats',t:'Know your profit.',d:'Sales, purchases, expenses and profit for the month, day by day.',c:[
-  [-1,-.45,120,14,'<small>Gross profit, Nov</small><b>₹7,495.12</b><em>↗ 36%</em>'],
-  [1,-.2,80,-12,'<small>Expense</small><b class="red">₹10,840.00</b>'],
-  [.9,.6,60,-10,'<small>Best day</small><b>Sat, 14 Nov</b>']]},
- {k:'expiry',t:'Never sell expired stock.',d:'Batches and expiry dates, with a list of what to clear first.',c:[
-  [-1,-.5,110,14,'<small>Expired</small><b class="red">₹252.00</b>2 lots'],
-  [1,-.05,90,-12,'<small>Clear first</small><b>Electral ORS</b>Batch EL2408'],
-  [.92,.62,60,-10,'<small>Expiring in 20 days</small><b class="gold">Dolo 650</b>16 packs']]},
- {k:'online',t:'Take orders online.',d:'Customers order from home; you pack, bill and deliver from the same app.',c:[
-  [-1,-.5,120,14,'<small>New order · W10</small><b>Meera S.</b>₹140.00 · T. Nagar'],
-  [1,0,80,-12,'<small>Packed and billed</small><b>W-297</b>'],
-  [.9,.64,60,-10,'<small>With the rider</small><b><em>Out for delivery</em></b>']]}];
 
-const narrow=()=>matchMedia('(max-width:960px)').matches;
-const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-const demo=document.getElementById('demo'),heroPhone=document.getElementById('heroPhone'),cardsEl=document.getElementById('cards');
-phone(heroPhone,['home']);
-phone(demo,STEPS.map(s=>s.k));
-const views=[...demo.querySelectorAll('.view')];
-
-/* Fit both phones to the screen they are on. */
-function fit(){
- const hs=document.getElementById('heroScene').clientHeight;
- heroPhone.style.setProperty('--s',Math.min(1.4,(hs*.9-30)/862,(innerWidth*.56)/404).toFixed(3));
- const room=narrow()?innerHeight*.62-90:innerHeight-150;
- demo.style.setProperty('--s',Math.max(.4,Math.min(1.1,room/862,(innerWidth*.6)/404)).toFixed(3));
- place();
-}
-let cur=-1,slots=[];
-function place(){
- const s=+demo.style.getPropertyValue('--s')||.7,pw=404*s,ph=862*s,xf=narrow()?.62:1;
- // A card stays inside the screen: its centre is at most half the screen minus half the card from the scene's centre.
- const r=cardsEl.getBoundingClientRect(),cx=r.left+r.width/2;
- slots.forEach(el=>{const [x,y,z,ry]=el._p,half=(el.firstChild.offsetWidth||160)/2,dx=Math.max(12+half-cx,Math.min(innerWidth-12-half-cx,x*pw*xf));el.style.transform=`translate(-50%,-50%) translate3d(${dx}px,${y*ph*.5}px,${z}px) rotateY(${ry}deg) scale(${Math.max(1,s/.82).toFixed(3)})`});
-}
-const pills=document.getElementById('pills'),ticks=document.getElementById('ticks'),sayT=document.getElementById('sayT'),sayD=document.getElementById('sayD');
-pills.innerHTML=STEPS.map((s,n)=>`<button type="button" aria-label="${s.t}">0${n+1}</button>`).join('');
-ticks.innerHTML=STEPS.map(()=>'<i></i>').join('');
-
-function go(n){
- if(n===cur)return;cur=n;const st=STEPS[n];
- views.forEach((v,j)=>v.classList.toggle('on',j===n));
- [...pills.children].forEach((b,j)=>{b.classList.toggle('on',j===n);b.textContent=j===n?`Step 0${j+1}`:`0${j+1}`});
- [...ticks.children].forEach((t,j)=>t.classList.toggle('on',j===n));
- sayT.textContent=st.t;sayD.textContent=st.d;
- const old=slots;slots=st.c.map(([x,y,z,ry,h],j)=>{const el=document.createElement('div');el.className='slot';el._p=[x,y,z,ry];
-  el.innerHTML=`<div class="fc bob" style="position:relative;left:auto;top:auto;animation-delay:${-j*2}s">${h}</div>`;cardsEl.appendChild(el);return el});
- place();
- if(window.gsap&&!calm){
-  gsap.to(old.map(e=>e.firstChild),{opacity:0,scale:.85,filter:'blur(8px)',duration:.3,ease:'power2.in',onComplete:()=>old.forEach(e=>e.remove())});
-  gsap.fromTo(slots.map(e=>e.firstChild),{opacity:0,scale:.7,y:30,filter:'blur(10px)'},{opacity:1,scale:1,y:0,filter:'blur(0px)',duration:.6,ease:'power3.out',stagger:.08,delay:.1});
-  gsap.fromTo('.say',{opacity:0,y:18},{opacity:1,y:0,duration:.45,ease:'power2.out'});
- }else old.forEach(e=>e.remove());
-}
-addEventListener('resize',fit);fit();go(0);
-
-/* Every screen answers a tap (the bill, the voice order, the chart, the tabs, the chips, the orders). */
-[demo,heroPhone].forEach(root=>root.addEventListener('click',e=>{const b=e.target.closest('[data-act]');if(b)act(root,b)}));
-
-/* Scroll: Lenis smooths it, GSAP ScrollTrigger pins the story and moves through the five steps. */
-let story=null,lenis=null;
-if(window.gsap&&window.ScrollTrigger){
- gsap.registerPlugin(ScrollTrigger);
- if(window.Lenis&&!calm){lenis=new Lenis();lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
- story=ScrollTrigger.create({trigger:'.story',start:'top top',end:()=>'+='+innerHeight*4,pin:true,
-  snap:calm?false:{snapTo:[.1,.3,.5,.7,.9],duration:{min:.2,max:.6},delay:.15,ease:'power2.inOut'},
-  onUpdate:self=>{go(Math.min(4,Math.floor(self.progress*5)));
-   if(!calm)gsap.set('.story .rig',{rotateY:-10+self.progress*20,rotateX:4})}});
- if(!calm)gsap.to('#heroScene',{yPercent:-12,rotateX:14,opacity:.25,ease:'none',scrollTrigger:{trigger:'.hero',start:'top top',end:'bottom top',scrub:true}});
-}
-pills.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;const n=[...pills.children].indexOf(b);
- if(!story){go(n);return}const y=story.start+(n+.5)/5*(story.end-story.start);lenis?lenis.scrollTo(y):scrollTo({top:y})});
-
-/* The hero phone turns a little toward the pointer. */
-const rig=document.getElementById('heroRig'),scene=document.getElementById('heroScene');
-if(!calm&&matchMedia('(pointer:fine)').matches){
- scene.addEventListener('pointermove',e=>{const r=scene.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;rig.style.transform=`rotateY(${x*14}deg) rotateX(${-y*10}deg)`});
- scene.addEventListener('pointerleave',()=>rig.style.transform='');
-}
-}

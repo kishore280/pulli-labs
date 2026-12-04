@@ -21,6 +21,7 @@
 *{box-sizing:border-box;min-width:0}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
+html{overflow-x:clip}
 body{margin:0;background:var(--bg);color:var(--ink);font:18px/1.55 "Anek Tamil",system-ui,sans-serif;overflow-x:clip;
   background-image:radial-gradient(rgba(20,20,18,.08) 1px,transparent 1px);background-size:22px 22px}
 h1,h2,h3{font-stretch:75%;font-weight:800;margin:0;text-wrap:balance}
@@ -61,7 +62,7 @@ nav .l:hover{color:var(--ink)}
 .phone{--s:.7;width:calc(404px*var(--s));height:calc(862px*var(--s));flex:none}
 .phone>.device{transform:scale(var(--s));transform-origin:0 0}
 .device .device-screen{position:relative;overflow:hidden;background:#f4f1ea;display:block}
-.scene .phone{position:absolute;left:50%;top:50%;translate:-50% -50%;transform:rotateY(-14deg) rotateX(5deg)}
+.scene .phone{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%) rotateY(-14deg) rotateX(5deg)}
 .views{position:absolute;inset:0}
 .view{position:absolute;inset:0;opacity:0;pointer-events:none;transition:opacity .35s cubic-bezier(.4,0,.2,1)}
 .view.on{opacity:1;pointer-events:auto}
@@ -82,7 +83,7 @@ nav .l:hover{color:var(--ink)}
 /* The story: pinned; five steps change the phone, the cards and the words. */
 .story{position:relative;height:100svh;overflow:hidden}
 .story .scene{position:absolute;inset:0;height:auto}
-.story .phone{transform:none}
+.story .phone{transform:translate(-50%,-50%)}
 @media(min-width:961px){.story .scene{left:34%;right:8%}
   /* The words end before the phone: the phone's centre is at 63% of the width, half of it is at most 165px wide at 1280. */
   .say{max-width:min(34em,calc(63vw - 330px))}}
@@ -94,7 +95,7 @@ nav .l:hover{color:var(--ink)}
 .say h3{font-stretch:100%;font-weight:500;font-size:clamp(32px,3.8vw,84px);line-height:1;letter-spacing:-.025em}
 .say p{color:var(--grey);margin:12px 0 0;max-width:30em;font-size:clamp(16px,1vw,21px)}
 .say .k{display:inline-block}
-.ticks{position:absolute;right:max(4vw,16px);top:50%;translate:0 -50%;display:grid;gap:12px;z-index:3}
+.ticks{position:absolute;right:max(4vw,16px);top:50%;transform:translateY(-50%);display:grid;gap:12px;z-index:3}
 .ticks i{display:block;width:14px;height:2px;background:#cfc9bc;transition:width .25s,background-color .25s}
 .ticks i.on{width:22px;background:var(--turmeric)}
 .story-head{position:absolute;left:max(4vw,16px);top:96px;z-index:3;color:var(--grey);font-size:15px}

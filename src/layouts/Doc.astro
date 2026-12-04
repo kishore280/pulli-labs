@@ -1,0 +1,12 @@
+---
+// A company or policy page written in Markdown: one readable column inside the site's layout.
+import Base from './Base.astro';
+const { frontmatter } = Astro.props;
+---
+<Base title={frontmatter.title} description={frontmatter.description}>
+  <main id="top" tabindex="-1" class="doc pad"><article class="wrap">
+    <h1>{frontmatter.title}</h1>
+    {frontmatter.updated && <p class="meta">Last changed {frontmatter.updated}</p>}
+    <slot />
+  </article></main>
+</Base>
