@@ -1,8 +1,13 @@
 // The five drawn Kadai screens, their state and what a tap does on them.
-import { i, rs, status, header, navbar } from './ui.js';
+import { i, rs, status, header, navbar } from './ui.ts';
+
+export type ScreenKey='cart'|'home'|'stats'|'expiry'|'online';
+type Line={n:string;c:string;p:number;q:number;u?:string;fresh?:boolean};
+type Order={id:string;n:string;a:number;w:string;st:'New'|'Accepted'|'Rejected'};
+type State={cart:Line[];listening:string|null;day:number;tab:'sales'|'purchase';days:number;orders:Order[]};
 
 /* Each screen keeps a little state, and a tap changes it: the screen is drawn again from it. */
-const S={
+const S:State={
  cart:[{n:'Britannia Good Day Cashew 200g',c:'1009',p:40,q:1},{n:'Aavin Milk 500ml (Toned)',c:'1020',p:22,q:1}],
  listening:null,
  day:13,
@@ -10,7 +15,7 @@ const S={
  days:0,
  orders:[{id:'W10',n:'Meera Subramanian',a:140,w:'T. Nagar',st:'New'},{id:'W11',n:'Suresh Babu',a:188.5,w:'Mylapore',st:'New'}],
 };
-const OFTEN={'Ponni Rice (Kg)':['1004',62],'Tata Salt 1kg':['1012',28],'Sugar (Kg)':['1007',48],'Mysore Pak 250g':['1031',120]};
+const OFTEN:Record<string,[string,number]>={'Ponni Rice (Kg)':['1004',62],'Tata Salt 1kg':['1012',28],'Sugar (Kg)':['1007',48],'Mysore Pak 250g':['1031',120]};
 const SALES=[2410,1530,1290,4060,2050,1310,2180,3090,1720,2590,1520,690,1190,10138.65];
 const PURCH=[5200,0,3100,0,8400,0,2600,0,6100,0,1900,4200,0,3622.63];
 const LOTS=[
@@ -20,10 +25,9 @@ const LOTS=[
  {n:'Britannia Fruit Cake 130g',b:'FC1002 · Exp 09/12/26',q:'18 Pack',v:432,d:25},
  {n:'Horlicks 500g',b:'HL5511 · Exp 02/01/27',q:'4 Pack',v:1120,d:49},
  {n:'Aavin Ghee 200ml',b:'AG0213 · Exp 25/01/27',q:'10 Pcs',v:1450,d:72}];
-const dayName=k=>`${['Sat','Sun','Mon','Tue','Wed','Thu','Fri'][(k-13+700)%7]}, ${k+1} Nov`;
-const T='cursor:pointer';
+const dayName=(k:number)=>`${['Sat','Sun','Mon','Tue','Wed','Thu','Fri'][(k-13+700)%7]}, ${k+1} Nov`;
 
-const SCREENS={
+const SCREENS:Record<ScreenKey,()=>string>={
  cart:()=>{const items=S.cart.reduce((s,l)=>s+l.q,0),total=S.cart.reduce((s,l)=>s+l.p*l.q,0);return `${header('New Bill')}
   <div class="body" style="padding-top:12px;display:flex;flex-direction:column;gap:10px">
    <div style="display:flex;gap:8px">
@@ -48,7 +52,7 @@ const SCREENS={
    <div><div style="font-size:13px;color:var(--soft)">${items} items</div><div class="serif rs" style="font-size:26px">${rs(total)}</div></div>
    <div style="flex:1;height:52px;border-radius:16px;background:var(--forest);color:#fff;display:flex;align-items:center;justify-content:center;gap:8px;font-weight:700;font-size:17px">Checkout ${i('arrow')}</div></div>`},
 
- home:()=>{const max=Math.max(...SALES),v=SALES[S.day];return `${status}
+ home:()=>{const max=Math.max(...SALES),v=SALES[S.day]??0;return `${status}
   <div style="background:var(--forest);color:#fff;padding:6px 20px 56px;flex:none">
    <div class="cap" style="color:#c9a24a">SATURDAY, 14 NOVEMBER</div>
    <div style="display:flex;justify-content:space-between;align-items:center"><span class="serif" style="font-size:26px">Sri Lakshmi Stores</span><span style="width:38px;height:38px;border-radius:50%;border:1px solid #3d6b5a;display:grid;place-items:center;font-weight:700">S</span></div>
@@ -63,7 +67,7 @@ const SCREENS={
     <div style="display:flex;justify-content:space-between;font-size:13px;margin-top:10px">Nov so far <b class="rs" style="margin-right:auto;margin-left:6px">₹35,547.25</b><b>54% of Oct</b></div>
     <div style="height:6px;border-radius:9px;background:#ece6d6;margin-top:8px"><div style="width:54%;height:100%;border-radius:9px;background:var(--gold)"></div></div></div>
    <div class="serif" style="font-size:20px;margin:16px 0 10px">Quick actions</div>
-   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${[['truck','#2f6fd6','Purchase entry'],['down','#c03a7a','Collect due'],['minc','#b5462e','Add expense'],['box','#9a6b0a','Add product']].map(([n,c,t])=>`<div class="card" style="padding:12px 4px;text-align:center;font-size:12px;font-weight:600"><div style="width:38px;height:38px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;margin:0 auto 6px">${i(n,'width:18px;height:18px')}</div>${t}</div>`).join('')}</div>
+   <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:8px">${([['truck','#2f6fd6','Purchase entry'],['down','#c03a7a','Collect due'],['minc','#b5462e','Add expense'],['box','#9a6b0a','Add product']] as const).map(([n,c,t])=>`<div class="card" style="padding:12px 4px;text-align:center;font-size:12px;font-weight:600"><div style="width:38px;height:38px;border-radius:50%;background:${c};color:#fff;display:grid;place-items:center;margin:0 auto 6px">${i(n,'width:18px;height:18px')}</div>${t}</div>`).join('')}</div>
   </div>${navbar}`},
 
  stats:()=>{const d=S.tab==='sales'?SALES:PURCH,max=Math.max(...d),sum=d.reduce((a,b)=>a+b,0);return `${header('Statistics')}
@@ -78,10 +82,10 @@ const SCREENS={
     <div style="display:flex;align-items:flex-end;gap:6px;height:110px;margin-top:10px;border-bottom:1px solid var(--line)">${d.map(h=>`<i style="flex:1;height:${Math.max(2,h/max*100)}%;background:${S.tab==='sales'?'var(--leaf)':'#2f6fd6'};border-radius:3px 3px 0 0;transition:height .3s"></i>`).join('')}</div></div>
   </div>`},
 
- expiry:()=>{const lim=S.days||21,lots=LOTS.filter(l=>l.d<=lim),ex=lots.filter(l=>l.d<0),near=lots.filter(l=>l.d>=0),sum=a=>a.reduce((s,l)=>s+l.v,0);return `${header('Expiring Stock')}
+ expiry:()=>{const lim=S.days||21,lots=LOTS.filter(l=>l.d<=lim),ex=lots.filter(l=>l.d<0),near=lots.filter(l=>l.d>=0),sum=(a:typeof LOTS)=>a.reduce((s,l)=>s+l.v,0);return `${header('Expiring Stock')}
   <div style="flex:none;background:var(--paper);border-bottom:1px solid var(--line);padding:12px 16px;display:flex;align-items:center;gap:8px;overflow-x:auto;scrollbar-width:none">${[[0,'Expired + near'],[30,'30 days'],[60,'60 days'],[90,'90 days']].map(([v,t])=>`<button class="chip${S.days===v?' on':''}" data-act="days" data-v="${v}">${t}</button>`).join('')}</div>
   <div class="body" style="display:flex;flex-direction:column;gap:10px">
-   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${[['xc','EXPIRED',sum(ex),ex.length,'var(--rust)','#f7e4df'],['clock','EXPIRING',sum(near),near.length,'#8a5d06','#f5ead3']].map(([n,a,b,c,col,bg])=>`<div class="card" style="padding:14px"><div class="cap" style="display:flex;align-items:center;gap:6px"><span style="background:${bg};color:${col};border-radius:6px;padding:3px;display:grid">${i(n,'width:13px;height:13px')}</span>${a}</div><div class="rs" style="font-size:22px;font-weight:700;color:${col};margin-top:6px">${rs(b)}</div><div style="font-size:13px;color:var(--soft)">${c} lots</div></div>`).join('')}</div>
+   <div style="display:grid;grid-template-columns:1fr 1fr;gap:8px">${([['xc','EXPIRED',sum(ex),ex.length,'var(--rust)','#f7e4df'],['clock','EXPIRING',sum(near),near.length,'#8a5d06','#f5ead3']] as const).map(([n,a,b,c,col,bg])=>`<div class="card" style="padding:14px"><div class="cap" style="display:flex;align-items:center;gap:6px"><span style="background:${bg};color:${col};border-radius:6px;padding:3px;display:grid">${i(n,'width:13px;height:13px')}</span>${a}</div><div class="rs" style="font-size:22px;font-weight:700;color:${col};margin-top:6px">${rs(b)}</div><div style="font-size:13px;color:var(--soft)">${c} lots</div></div>`).join('')}</div>
    ${lots.map(l=>{const x=l.d<0;return `<div class="card" style="padding:12px 16px;display:flex;gap:10px"><div style="flex:1"><b>${l.n}</b><div style="font-size:13px;color:var(--soft);margin:3px 0 8px">Batch ${l.b}</div><span class="pill" style="background:${x?'#f7e4df':'#f5ead3'};color:${x?'var(--rust)':'#8a5d06'};display:inline-flex;gap:5px;align-items:center">${i(x?'xc':'clock','width:12px;height:12px')}${x?`Expired ${-l.d} days ago`:`Expiring in ${l.d} days`}</span></div><div style="text-align:right"><b>${l.q}</b><div style="font-size:13px;color:var(--soft)">${rs(l.v)}</div></div></div>`}).join('')}
   </div>`},
 
@@ -96,11 +100,11 @@ const SCREENS={
 };
 
 /* A phone: the devices.css Pixel 6 Pro markup, with one or more screens inside. */
-export const phone=(el,keys)=>{el.innerHTML=`<div class="device device-google-pixel-6-pro"><div class="device-frame"><div class="device-screen"><div class="views">${keys.map(k=>`<div class="view" data-k="${k}"><div class="app">${SCREENS[k]()}</div></div>`).join('')}</div></div></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div>`;el.querySelector('.view').classList.add('on')};
-const redraw=(root,k)=>{const v=root.querySelector(`.view[data-k="${k}"] .app`);if(v)v.innerHTML=SCREENS[k]()};
+export const phone=(el:HTMLElement,keys:ScreenKey[])=>{el.innerHTML=`<div class="device device-google-pixel-6-pro"><div class="device-frame"><div class="device-screen"><div class="views">${keys.map(k=>`<div class="view" data-k="${k}"><div class="app">${SCREENS[k]()}</div></div>`).join('')}</div></div></div><div class="device-stripe"></div><div class="device-header"></div><div class="device-sensors"></div><div class="device-btns"></div><div class="device-power"></div></div>`;el.querySelector('.view')?.classList.add('on')};
+const redraw=(root:HTMLElement,k:ScreenKey)=>{const v=root.querySelector(`.view[data-k="${k}"] .app`);if(v)v.innerHTML=SCREENS[k]()};
 
 /* The voice order: the words appear as they are heard, then the line is added, as Kadai's Voice order does. */
-function voice(root){
+function voice(root:HTMLElement){
  if(S.listening)return;
  const said='rendu kilo sakkarai',calm=matchMedia('(prefers-reduced-motion: reduce)').matches;let n=calm?said.length:0;
  const step=()=>{S.listening=said.slice(0,n)||'…';redraw(root,'cart');
@@ -110,16 +114,16 @@ function voice(root){
    redraw(root,'cart');S.cart.forEach(x=>delete x.fresh)},calm?300:650)};
  step();
 }
-export function act(root,b){
- const a=b.dataset.act,k=+b.dataset.k;
+export function act(root:HTMLElement,b:HTMLElement){
+ const a=b.dataset.act,k=Number(b.dataset.k);
  if(a==='mic')return voice(root);
- if(a==='qty'){const l=S.cart[k];l.q=Math.max(1,Math.min(20,l.q+ +b.dataset.d));return redraw(root,'cart')}
+ if(a==='qty'){const l=S.cart[k];if(l)l.q=Math.max(1,Math.min(20,l.q+Number(b.dataset.d)));return redraw(root,'cart')}
  if(a==='del'){S.cart.splice(k,1);return redraw(root,'cart')}
- if(a==='add'){const [c,p]=OFTEN[b.dataset.n];S.cart.push({n:b.dataset.n,c,p,q:1,fresh:true});redraw(root,'cart');S.cart.forEach(x=>delete x.fresh);return}
+ if(a==='add'){const n=b.dataset.n??'',hit=OFTEN[n];if(!hit)return;const [c,p]=hit;S.cart.push({n,c,p,q:1,fresh:true});redraw(root,'cart');S.cart.forEach(x=>delete x.fresh);return}
  if(a==='day'){S.day=k;return redraw(root,'home')}
- if(a==='tab'){S.tab=b.dataset.t;return redraw(root,'stats')}
- if(a==='days'){S.days=+b.dataset.v;return redraw(root,'expiry')}
- if(a==='accept'||a==='reject'){S.orders[k].st=a==='accept'?'Accepted':'Rejected';return redraw(root,'online')}
+ if(a==='tab'){S.tab=b.dataset.t==='purchase'?'purchase':'sales';return redraw(root,'stats')}
+ if(a==='days'){S.days=Number(b.dataset.v);return redraw(root,'expiry')}
+ if(a==='accept'||a==='reject'){const o=S.orders[k];if(o)o.st=a==='accept'?'Accepted':'Rejected';return redraw(root,'online')}
  if(a==='reset'){S.orders.forEach(o=>o.st='New');return redraw(root,'online')}
 }
 

@@ -8,7 +8,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "test": "astro build && playwright test",
-    "images": "astro build && node tools/images.js"
+    "images": "astro build && node tools/images.ts"
   },
   "dependencies": {
     "@astrojs/mdx": "^8.1.6",
