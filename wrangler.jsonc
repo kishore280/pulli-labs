@@ -1,7 +1,9 @@
-// Cloudflare Workers with static assets: `npm run build` writes dist/, and Cloudflare serves it. No server code.
+// Cloudflare Workers with static assets: `wrangler deploy` runs the build (dist/), then uploads it. No server code.
 {
   "name": "pulli-labs",
   "compatibility_date": "2026-11-01",
+  // Wrangler runs this before every deploy, so the dashboard needs no build command.
+  "build": { "command": "npm run build" },
   "assets": {
     "directory": "./dist",
     // /about serves about.html; /about.html redirects to /about.
